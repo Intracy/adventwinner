@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventsbot</title>
+<style>
+  :root { --bg:#0f1512; --panel:#17201b; --line:#26332b; --text:#e8efe9; --mute:#8fa597; --green:#2e9e5b; --red:#c8553d; --gold:#d9a441; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--text); height:100vh; display:grid; grid-template-columns: 360px 1fr; }
+  aside { background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  header { padding:14px 16px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 4px; font-size:17px; }
+  .sub { color:var(--mute); font-size:12px; }
+  .bar { display:flex; gap:8px; padding:10px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  button { background:#24302a; color:var(--text); border:1px solid var(--line); border-radius:7px; padding:7px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--mute); }
+  button.primary { background:var(--green); border-color:var(--green); font-weight:600; }
+  .list { overflow:auto; flex:1; min-height:0; }
+  .item { display:grid; grid-template-columns: 1fr auto; gap:4px 8px; padding:9px 16px; border-bottom:1px solid var(--line); }
+  .item.current { background:#1d2a22; box-shadow: inset 3px 0 0 var(--gold); }
+  .item .name { font-weight:600; cursor:pointer; }
+  .item .st { font-size:11px; color:var(--mute); }
+  .item .acts { grid-column: 1 / -1; display:flex; gap:6px; }
+  .item .acts button { padding:3px 8px; font-size:12px; }
+  .item.erledigt .name { color:var(--mute); text-decoration: line-through; }
+  .item.uebersprungen .name, .item.dup .name { color:var(--mute); }
+  .pill { font-size:11px; padding:1px 7px; border-radius:99px; background:#24302a; }
+  .pill.erledigt { background:var(--green); } .pill.geoeffnet { background:var(--gold); color:#1b1b1b; } .pill.uebersprungen { background:#444; }
+  .mail { border-top:1px solid var(--line); max-height:34vh; overflow:auto; padding:10px 16px; }
+  .mail h2 { font-size:13px; margin:0 0 6px; }
+  .m { padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+  .m .subj { font-weight:600; }
+  .m .link { display:flex; gap:6px; align-items:center; margin-top:4px; }
+  .m .link span { color:var(--mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+  main { position:relative; min-width:0; }
+  iframe { border:0; width:100%; height:100%; background:#000; }
+  .hint { position:absolute; left:12px; top:10px; background:rgba(0,0,0,.65); padding:6px 10px; border-radius:8px; font-size:12px; color:#ddd; pointer-events:none; }
+  @media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: 45vh 55vh; } }
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <h1>🎄 Adventsbot</h1>
+    <div class="sub" id="sub">…</div>
+  </header>
+  <div class="bar">
+    <button class="primary" id="next">Nächster Kalender ▶</button>
+    <button id="done">✓ Erledigt</button>
+    <button id="skip">Überspringen</button>
+    <button id="refill" title="Falls das Formular erst später erschienen ist">Neu ausfüllen</button>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="mail">
+    <h2>Bestätigungsmails <button id="mailrefresh" style="padding:1px 6px;font-size:11px">↻</button></h2>
+    <div id="mails" class="sub">…</div>
+  </div>
+</aside>
+<main>
+  <iframe id="vnc"></iframe>
+  <div class="hint">Türchen klicken → Daten werden eingefüllt (grün) → prüfen, Häkchen setzen, selbst absenden</div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let state = null, current = null;
+$('#vnc').src = `${location.protocol}//${location.hostname}:${window.VNC_PORT || 6080}/vnc.html?autoconnect=1&resize=scale&reconnect=1&show_dot=1`;
+
+const post = (u, b) => fetch(u, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(b||{}) }).then(r => r.json());
+const label = { offen:'offen', geoeffnet:'geöffnet', erledigt:'erledigt', uebersprungen:'übersprungen' };
+const esc = (s) => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load() {
+  state = await fetch('/api/state').then(r => r.json());
+  const done = state.items.filter(i => i.status === 'erledigt').length;
+  $('#sub').textContent = `${state.datum} · ${done} erledigt · ${state.offen} offen` + (state.vorStart ? ` · Start ab ${state.startStunde} Uhr` : '');
+  $('#list').innerHTML = state.items.map(i => `
+    <div class="item ${i.status} ${i.duplikat ? 'dup' : ''} ${i.id === current ? 'current' : ''}" data-id="${i.id}">
+      <div class="name" data-open="${i.id}">${esc(i.name)}</div>
+      <span class="pill ${i.status}">${i.duplikat ? 'Duplikat' : label[i.status]}</span>
+      ${i.duplikat ? `<div class="st">gleiche Seite wie „${esc(i.duplikat)}“</div>` : ''}
+      <div class="acts">
+        <button data-open="${i.id}">Öffnen</button>
+        <button data-st="erledigt" data-id="${i.id}">✓</button>
+        <button data-st="uebersprungen" data-id="${i.id}">Überspringen</button>
+        ${i.status !== 'offen' ? `<button data-st="offen" data-id="${i.id}">↺</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+async function open(id) {
+  current = id; await load();
+  const r = await post('/api/open', { id });
+  if (r.error) alert(r.error);
+  await load();
+}
+
+$('#list').addEventListener('click', async (e) => {
+  const o = e.target.closest('[data-open]'); if (o) return open(o.dataset.open);
+  const s = e.target.closest('[data-st]'); if (s) { await post('/api/status', { id: s.dataset.id, status: s.dataset.st }); load(); }
+});
+$('#next').onclick = async () => {
+  const r = await post('/api/next'); if (r.fertig) { alert('Für heute ist alles durch 🎉'); return; }
+  current = r.id; load();
+};
+$('#done').onclick = async () => { if (!current) return; await post('/api/status', { id: current, status: 'erledigt' }); $('#next').click(); };
+$('#skip').onclick = async () => { if (!current) return; await post('/api/status', { id: current, status: 'uebersprungen' }); $('#next').click(); };
+$('#refill').onclick = () => post('/api/refill');
+
+async function loadMail() {
+  const m = await fetch('/api/mail').then(r => r.json()).catch(e => ({ error: e.message }));
+  if (m.error) { $('#mails').textContent = 'Fehler: ' + m.error; return; }
+  if (!m.enabled) { $('#mails').textContent = 'AgentMail nicht eingerichtet (siehe README).'; return; }
+  if (!m.items.length) { $('#mails').textContent = `Keine Bestätigungsmails in ${m.inbox}.`; return; }
+  $('#mails').innerHTML = m.items.map(x => `
+    <div class="m"><div class="subj">${esc(x.subject)}</div><div class="sub">${esc(x.from)}</div>
+    ${x.links.map(l => `<div class="link"><span title="${esc(l.url)}">${esc(l.label || new URL(l.url).host)}</span>
+      <button data-mail="${esc(l.url)}">Im Browser öffnen</button></div>`).join('') || '<div class="sub">kein Bestätigungslink erkannt</div>'}</div>`).join('');
+}
+$('#mails').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-mail]'); if (!b) return;
+  const host = new URL(b.dataset.mail).host;
+  if (!confirm(`Bestätigungslink von ${host} im Browser öffnen?\nViele Links bestätigen schon beim Öffnen.`)) return;
+  await post('/api/mail/open', { url: b.dataset.mail });
+});
+$('#mailrefresh').onclick = loadMail;
+
+load(); loadMail();
+setInterval(load, 15000); setInterval(loadMail, 120000);
+</script>
+</body>
+</html>

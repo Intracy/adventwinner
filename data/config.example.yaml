@@ -1,0 +1,15 @@
+# Kopieren nach data/config.yaml und ausfüllen.
+# Diese Datei bleibt auf deinem NAS – sie wird nirgendwohin geschickt,
+# außer in die Formularfelder der Kalender, die du selbst öffnest.
+person:
+  anrede: Herr              # Herr | Frau | Divers
+  vorname: Tobias
+  nachname: Lindner
+  email: tobias.lindner@agentmail.to
+  strasse: Musterstraße     # ohne Hausnummer
+  hausnummer: "1"
+  plz: "90513"
+  ort: Zirndorf
+  land: Deutschland
+  geburtsdatum: "01.01.1996"  # TT.MM.JJJJ
+  telefon: ""               # leer lassen = wird nie eingetragen

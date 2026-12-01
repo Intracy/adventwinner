@@ -1,0 +1,354 @@
+# Adventskalender-Liste (zusammengeführt aus adventskalender-gewinnspiele.de und einfach-sparsam.de, Stand 01.12.2026)
+# aktiv: false  -> Kalender wird übersprungen.  Eigene Einträge einfach unten ergänzen.
+# Links von einfach-sparsam.de sind Weiterleitungen und landen beim Veranstalter.
+kalender:
+  - id: hoerzu
+    name: "HÖRZU"
+    url: "https://www.funke.fun/gewinnspiele/hoerzu/adventskalender"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: gewinnarena
+    name: "GewinnArena"
+    url: "https://netzwerk.adsplash.de/modules/affili/frontend/campaign/gewinnarena,weihnachtsgewinnspiel_484.html?idPartner=8&idCampaignAd=0&subId=&subIdentifier="
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: t-online
+    name: "t-online"
+    url: "https://www.t-online.de/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: focus-online
+    name: "FOCUS Online"
+    url: "https://games.focus.de/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: zaphira-games
+    name: "Zaphira Games"
+    url: "https://zaphira.games/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: bild
+    name: "BILD"
+    url: "https://spiele.bild.de/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: essen-trinken
+    name: "essen & trinken"
+    url: "https://www.essen-und-trinken.de/adventskalender"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: connect
+    name: "connect"
+    url: "https://spiele.connect.de/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: hessnatur
+    name: "hessnatur"
+    url: "http://tidd.ly/93c63a1f"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: concerti
+    name: "concerti"
+    url: "https://www.concerti.de/klassik/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: inside-digital
+    name: "inside-digital"
+    url: "https://www.inside-digital.de/adventskalender"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: douglas
+    name: "Douglas"
+    url: "https://tidd.ly/3v62R2w"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: alternate
+    name: "ALTERNATE"
+    url: "https://tidd.ly/3Vee8s0"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: erwin-mueller
+    name: "Erwin Müller"
+    url: "https://de.erwinmueller.com/adventskalender"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: krombacher-geschenkejagd
+    name: "Krombacher Geschenkejagd"
+    url: "https://netzwerk.adsplash.de/modules/affili/frontend/campaign/die,grosse,krombacher,geschenkejagd_481.html?idPartner=8&idCampaignAd=0&subId=&subIdentifier=&"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: fressnapf
+    name: "Fressnapf"
+    url: "https://tidd.ly/4ijqpWa"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: tchibo
+    name: "Tchibo"
+    url: "https://tidd.ly/4ptMzrT"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: dallmayr
+    name: "Dallmayr"
+    url: "https://www.dallmayr.com/de/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: varta-fuehrer
+    name: "Varta-Führer"
+    url: "https://www.varta-guide.de/freizeit-guide/adventskalender-2026/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: 20-minuten-ch   # aus: Schweizer Portal, meist nur mit Wohnsitz CH
+    name: "20 Minuten (CH)"
+    url: "https://spiele.20min.ch/adventskalender/"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: false
+  - id: vodafone-happy-xmas
+    name: "Vodafone Happy Xmas"
+    url: "https://tidd.ly/3OvfqLx"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: netzwelt
+    name: "netzwelt"
+    url: "https://www.netzwelt.de/adventskalender-2026.html"
+    quelle: adventskalender-gewinnspiele.de
+    aktiv: true
+  - id: touridat
+    name: "touriDat"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-touridat-adventskalender-2026-mehr-als-300-gewinne-im-gesamtwert-von-ueber-74000"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: einfach-sparsam-de
+    name: "Einfach-Sparsam.de"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-einfach-sparsamde-adventskalender-tuerchen-1-ninja-dual-zone-heissluftfritteuse"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: toom
+    name: "toom"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-toom-adventskalender-2026-mit-sachpreisen-fuer-heim-und-garten-im-gesamtwert-von-180000"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: blick-de
+    name: "BLICK.de"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-blickde-adventskalender-2026-mit-taeglichen-ueberraschungen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: gipfelfieber
+    name: "Gipfelfieber"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-gipfelfieber-outdoor-adventskalender-2026-mit-urlauben-ausruestung-und-gutscheinen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: aktivlaufen
+    name: "aktivLaufen"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-aktivlaufen-adventskalender-2026-mit-sachpreisen-fuer-laufbegeisterte-im-wert-von-ueber-3800"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: aldi-nord
+    name: "ALDI Nord"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-aldi-nord-adventskalender-2026-mit-mini-cooper-gutscheinkarten-und-technikpreisen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: vorwerk
+    name: "Vorwerk"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-vorwerk-adventskalender-taeglich-preise-aus-der-vorwerk-produktpalette"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: mayanna-media-verlag
+    name: "Mayanna Media Verlag"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-mayanna-media-verlag-mehr-als-35-preise-im-gesamtwert-von-ueber-2000-euro"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: dm
+    name: "dm"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-dm-adventskalender-2026-24-tagespreise-mit-produktpaketen-gutscheinen-und-exklusiven-sets"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: mindfactory
+    name: "Mindfactory"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-mindfactory-adventskalender-taeglich-preise-rund-um-gaming-hardware-und-software"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: juist
+    name: "Juist"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-inselgemeinde-und-kurverwaltung-juist-adventskalendergewinnspiel-taegliche-gewinne-mit-bezug-zu-juist"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: bioturm
+    name: "Bioturm"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-bioturm-adventskalendergewinnspiel-mit-naturkosmetik-produkten-von-bioturm"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: good4pets-minerva
+    name: "good4pets (Minerva)"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-minerva-verlag-good4pets-adventskalender-verlosungen-tipps-und-produkte-rund-um-hund-und-katze"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: bayerischer-rundfunk
+    name: "Bayerischer Rundfunk"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-bayerischer-rundfunk-24x1-musikalische-adventsueberraschung-digitalradios-instrumente-ein-digitalpiano"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: handmade-kultur
+    name: "Handmade Kultur"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-handmade-kultur-24-tagespreise-kreativsets-bastelmaterial-und-gutscheine"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: hudson
+    name: "Hudson"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-hudson-adventskalender-taeglich-verschiedene-preise-mit-einer-anmeldung"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: toggo
+    name: "TOGGO"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-toggo-24x-tolle-ueberraschungsgewinne"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: schlagerpuls
+    name: "Schlagerpuls"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-schlagerpuls-tickets-fuer-schlager-veranstaltungen-und-cds"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: forstpraxis
+    name: "forstpraxis"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-forstpraxis-24-top-preise-fuer-forst-und-wald-fans-feuerkorb-motorsaege-schnittschutzhose-absperrplane"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: sinalco
+    name: "Sinalco"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-sinalco-24-unterschiedliche-preise-ray-ban-sonnenbrille-uen-gutschein-fuer-buesum-und-muenchen-sinalco-merch"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: buesum-tourismus
+    name: "Büsum Tourismus"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-tourismus-marketing-service-buesum-gewinne-aus-und-um-buesuem"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: cultimatum
+    name: "Cultimatum"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-cultimatum-24-uebrraschungspreise-und-ein-finalpreis-ein-one-fire-sternenhimmel-projektor-gesamtwert-426-euroausserdem-ein-sonderpreis"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: motor-presse-stuttgart
+    name: "Motor Presse Stuttgart"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-motor-presse-stuttgart-1-mountain-equipment-intra-hooded-jacket-im-wert-von-220-euro"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: fellhof
+    name: "Fellhof"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-fellhof-adventskalender-taeglich-schoene-geschenke-von-fellhof-hauptpreis-am-24122026-auszeit-zu-zweit-im-hotel-vogls-nest-am-fuschlsee-samt-fellhof-ausstattung"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: outdoor-magazin
+    name: "OUTDOOR Magazin"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-outdoor-magazin-adventskalender-daunenjacken-rucksaecke-fernglaeser-handschuhe-ein-dachzelt-und-vieles-mehr"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: ramsau
+    name: "Ramsau"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-ramsau-beherbergungsgutscheine-zu-200euro-300euro-500euro-tagespreise-attraktive-ueberraschungspreise-marke-ramsau"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: ndr-nur-niedersachsen   # aus: nur für Niedersachsen
+    name: "NDR (nur Niedersachsen)"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-norddeutscher-rundfunk-individueller-preis-im-wert-von-bis-zu-200euro-als-dankeschoen-fuer-eine-andere-person-in-niedersachsen"
+    quelle: einfach-sparsam.de
+    aktiv: false
+  - id: gwp-supernurse
+    name: "GWP / supernurse"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-gwp-5-tablet-hauptgewinnsamsung-neu-und-originalverpackt-supernurse-gewinne"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: koempf
+    name: "Kömpf"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-koempf-sachpreise-bekannter-marken-wie-wmf-napoleon-makita-und-weber"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: time-for-metal
+    name: "Time For Metal"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-time-for-metal-adventskalendergewinnspiel-taegliche-gewinne-aus-dem-metal-bereich"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: trassenheide
+    name: "Trassenheide"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-kurverwaltung-ostseebad-trassenheide-kurzurlaub-im-familien-wellness-hotel-seeklause-mit-all-inklusive-premiumverpflegung-und-2-uen-in-trassenheide-tagespreise"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: be-outdoor
+    name: "be-outdoor"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-be-outdoor-outdoor-preise"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: beurer
+    name: "Beurer"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-beurer-platz-1-haartrockner-fusiondry-pro-hc-150-platz-2-akku-massagekissen-mit-waermefunktion-mg-139-mint-platz-3-tageslichtlampe-tl-80-platz-4-waermezudecke-hd-80-cord-beige-platz-5-elektrische-zahnbuerste-sc-50-midnight-ink-und-weitere-3-preise"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: ral-ggmbh
+    name: "RAL gGmbH"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-ral-ggmbh-adventskalendergewinnspiel-taeglich-umweltbewusste-geschenkideen-gewinnen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: pluspunkt-apotheke
+    name: "PlusPunkt Apotheke"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-pluspunkt-apotheke-adventskalender-24-tage-lang-entweder-ein-hochwertiger-sachpreis-oder-geschenkgutschein"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: sylt-tourismus
+    name: "Sylt Tourismus"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-sylt-tourismus-adventskalender-preise-rund-um-die-insel-sylt"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: tdj-stadtgaertner
+    name: "TDJ Stadtgärtner"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-tdj-stadtgaertner-adventskalendergewinnspiel-jeden-tag-ueberraschungsgewinne-rund-ums-gaertnern-z-b-011226-1-x-anzuchthaus"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: buchszene
+    name: "Buchszene"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-buchszene-adventskalender-ueber-500-buch-preise-hinter-24-tuerchen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: audi-zentrum-regensburg
+    name: "Audi Zentrum Regensburg"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-audi-zenrum-regensburg-jeden-tag-einen-ueberraschungspreis-adventskalender"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: wacker
+    name: "Wacker"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-wacker-gmbh-3-geschenkgutscheine-ueber-je-100-euro-einloesbar-im-shop-bleibwackercom-der-gutschein-ist-mindestens-drei-jahre-gueltig"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: leading-spa-hotels
+    name: "Leading Spa Hotels"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-leading-spa-hotels-und-resorts-taeglich-urlaubsgutscheine-attraktive-wertgutscheine-besondere-verwoehnmomente-und-viele-weitere-highlights"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: haller-kreisblatt
+    name: "Haller Kreisblatt"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-haller-kreisblatt-verlag-1-adventwoche-10x-25-euro-gutscheine-vom-raiffeisen-markt-und-weitere-ueberraschungen"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: hifi-journal
+    name: "HiFi-Journal"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-hifi-journal-24x1-ueberraschung-aus-technik-und-audio"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: tennistraveller
+    name: "Tennistraveller"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-tennistraveller-taeglich-ein-tennis-oder-reisepreis-mit-hotelaufenthalt"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: radio-alpenwelle
+    name: "Radio Alpenwelle"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-radio-alpenwelle-ueberraschungen-aus-bad-toelz-und-umgebung"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: fleaky-brands
+    name: "Fleaky Brands"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-fleaky-brands-on-point-frinton-adventskalender-2026-verschiedene-gewinne-u-a-amazfit-laufuhr-bowflex-hanteln-etc"
+    quelle: einfach-sparsam.de
+    aktiv: true
+  - id: thomas-philipps
+    name: "Thomas Philipps"
+    url: "https://www.einfach-sparsam.de/gewinnspiele/gehe-zu-thomas-philipps-adventskalender-taeglich-sachgewinne-im-gesamtwert-von-1500-euro"
+    quelle: einfach-sparsam.de
+    aktiv: true

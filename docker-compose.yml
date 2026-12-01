@@ -1,0 +1,20 @@
+services:
+  adventsbot:
+    image: ghcr.io/intracy/adventwinner:latest   # wird von GitHub Actions gebaut
+    # build: .                                  # alternativ: lokal bauen
+    container_name: adventsbot
+    restart: unless-stopped
+    shm_size: "1gb"            # Chromium braucht Shared Memory
+    ports:
+      - "8080:8080"            # Panel
+      - "6080:6080"            # Browser-Ansicht (noVNC), wird im Panel eingebettet
+    environment:
+      TZ: Europe/Berlin
+      START_HOUR: "10"
+      VNC_PASSWORD: ""         # optional, empfohlen wenn das NAS nicht nur im Heimnetz hängt
+      AGENTMAIL_INBOX: "tobias.lindner@agentmail.to"
+      AGENTMAIL_API_KEY: ${AGENTMAIL_API_KEY}   # steht in der Datei .env
+      NTFY_URL: ""             # optional: https://ntfy.sh/<geheimes-topic> für die 10-Uhr-Erinnerung
+      PANEL_URL: ""            # optional: http://<NAS-IP>:8080 – Klick auf die Erinnerung öffnet das Panel
+    volumes:
+      - ./data:/data

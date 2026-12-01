@@ -1,0 +1,9 @@
+{
+  "name": "adventsbot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Füllt Adventskalender-Formulare vor – absenden tust du selbst.",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": { "playwright": "1.49.0", "yaml": "^2.6.0" }
+}
