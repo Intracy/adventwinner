@@ -23,6 +23,13 @@
   .item .st { font-size:11px; color:var(--mute); }
   .item .acts { grid-column: 1 / -1; display:flex; gap:6px; }
   .item .acts button { padding:3px 8px; font-size:12px; }
+  .item .x { grid-column:2; grid-row:1; justify-self:end; }
+  .head { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+  .xbtn { padding:0 7px; font-size:13px; line-height:20px; border-radius:99px; color:var(--mute); }
+  .xbtn:hover { color:#fff; background:var(--red); border-color:var(--red); }
+  .item.aus { opacity:.55; }
+  .toggle { padding:10px 16px; }
+  .toggle button { width:100%; font-size:12px; color:var(--mute); }
   .item.erledigt .name { color:var(--mute); text-decoration: line-through; }
   .item.uebersprungen .name, .item.dup .name { color:var(--mute); }
   .pill { font-size:11px; padding:1px 7px; border-radius:99px; background:#24302a; }
@@ -63,7 +70,7 @@
 </main>
 <script>
 const $ = (s) => document.querySelector(s);
-let state = null, current = null;
+let state = null, current = null, zeigeAus = false;
 $('#vnc').src = `${location.protocol}//${location.hostname}:${window.VNC_PORT || 6080}/vnc.html?autoconnect=1&resize=scale&reconnect=1&show_dot=1`;
 
 const post = (u, b) => fetch(u, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(b||{}) }).then(r => r.json());
@@ -74,10 +81,13 @@ async function load() {
   state = await fetch('/api/state').then(r => r.json());
   const done = state.items.filter(i => i.status === 'erledigt').length;
   $('#sub').textContent = `${state.datum} · ${done} erledigt · ${state.offen} offen` + (state.vorStart ? ` · Start ab ${state.startStunde} Uhr` : '');
-  $('#list').innerHTML = state.items.map(i => `
+  const sichtbar = state.items.filter(i => !i.ausgeschlossen);
+  const aus = state.items.filter(i => i.ausgeschlossen);
+  $('#list').innerHTML = sichtbar.map(i => `
     <div class="item ${i.status} ${i.duplikat ? 'dup' : ''} ${i.id === current ? 'current' : ''}" data-id="${i.id}">
       <div class="name" data-open="${i.id}">${esc(i.name)}</div>
-      <span class="pill ${i.status}">${i.duplikat ? 'Duplikat' : label[i.status]}</span>
+      <div class="head"><span class="pill ${i.status}">${i.duplikat ? 'Duplikat' : label[i.status]}</span>
+        <button class="xbtn" data-aus="${i.id}" title="Dauerhaft ausblenden – taucht an keinem Tag mehr auf">✕</button></div>
       ${i.duplikat ? `<div class="st">gleiche Seite wie „${esc(i.duplikat)}“</div>` : ''}
       <div class="acts">
         <button data-open="${i.id}">Öffnen</button>
@@ -85,7 +95,11 @@ async function load() {
         <button data-st="uebersprungen" data-id="${i.id}">Überspringen</button>
         ${i.status !== 'offen' ? `<button data-st="offen" data-id="${i.id}">↺</button>` : ''}
       </div>
-    </div>`).join('');
+    </div>`).join('')
+  + (aus.length ? `<div class="toggle"><button id="toggleAus">${zeigeAus ? 'Ausgeblendete verbergen' : `Ausgeblendete anzeigen (${aus.length})`}</button></div>` : '')
+  + (zeigeAus ? aus.map(i => `
+    <div class="item aus"><div class="name">${esc(i.name)}</div>
+      <div class="acts"><button data-ein="${i.id}">Wieder einblenden</button></div></div>`).join('') : '');
 }
 
 async function open(id) {
@@ -96,6 +110,16 @@ async function open(id) {
 }
 
 $('#list').addEventListener('click', async (e) => {
+  if (e.target.closest('#toggleAus')) { zeigeAus = !zeigeAus; return load(); }
+  const x = e.target.closest('[data-aus]');
+  if (x) {
+    const name = state.items.find(i => i.id === x.dataset.aus)?.name;
+    if (!confirm(`„${name}“ dauerhaft ausblenden?\nDu kannst ihn unten unter „Ausgeblendete anzeigen“ wieder zurückholen.`)) return;
+    await post('/api/exclude', { id: x.dataset.aus, aus: true });
+    if (current === x.dataset.aus) current = null;
+    return load();
+  }
+  const ein = e.target.closest('[data-ein]'); if (ein) { await post('/api/exclude', { id: ein.dataset.ein, aus: false }); return load(); }
   const o = e.target.closest('[data-open]'); if (o) return open(o.dataset.open);
   const s = e.target.closest('[data-st]'); if (s) { await post('/api/status', { id: s.dataset.id, status: s.dataset.st }); load(); }
 });

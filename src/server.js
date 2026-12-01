@@ -26,13 +26,18 @@ function today() {
 function hourNow() {
   return +new Intl.DateTimeFormat('de-DE', { hour: '2-digit', hour12: false, timeZone: process.env.TZ || 'Europe/Berlin' }).format(new Date());
 }
-function readState() { try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return { tage: {}, ziel: {} }; } }
+function readState() {
+  let s;
+  try { s = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { s = {}; }
+  return { tage: {}, ziel: {}, ausgeschlossen: {}, ...s };
+}
 function writeState(s) { fs.writeFileSync(STATE, JSON.stringify(s, null, 2)); }
 
 function view() {
   const s = readState();
   const day = s.tage[today()] || {};
-  const items = calendars().map((k) => ({ id: k.id, name: k.name, url: k.url, status: day[k.id] || 'offen', ziel: s.ziel[k.id] || '' }));
+  const items = calendars().map((k) => ({ id: k.id, name: k.name, url: k.url, status: day[k.id] || 'offen', ziel: s.ziel[k.id] || '',
+    ausgeschlossen: !!s.ausgeschlossen[k.id] }));
   // Duplikate zur Laufzeit erkennen: gleiche Ziel-Domain+Pfad wie ein anderer Eintrag
   const seen = new Map();
   for (const it of items) {
@@ -43,7 +48,8 @@ function view() {
     } catch {}
   }
   return { datum: today(), startStunde: START_HOUR, vorStart: hourNow() < START_HOUR, items,
-    offen: items.filter((i) => i.status === 'offen' && !i.duplikat).length };
+    offen: items.filter((i) => i.status === 'offen' && !i.duplikat && !i.ausgeschlossen).length,
+    ausgeschlossen: items.filter((i) => i.ausgeschlossen).length };
 }
 
 function setStatus(id, status) {
@@ -86,7 +92,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, await openCal(id));
     }
     if (req.method === 'POST' && u.pathname === '/api/next') {
-      const next = view().items.find((i) => i.status === 'offen' && !i.duplikat);
+      const next = view().items.find((i) => i.status === 'offen' && !i.duplikat && !i.ausgeschlossen);
       if (!next) return json(res, 200, { fertig: true });
       return json(res, 200, { id: next.id, ...(await openCal(next.id)) });
     }
@@ -94,6 +100,15 @@ const server = http.createServer(async (req, res) => {
       const { id, status } = await body(req);
       if (!['offen', 'geoeffnet', 'erledigt', 'uebersprungen'].includes(status)) return json(res, 400, { error: 'status' });
       setStatus(id, status);
+      return json(res, 200, { ok: true });
+    }
+    if (req.method === 'POST' && u.pathname === '/api/exclude') {
+      // Kalender dauerhaft ausblenden (aus: true) oder wieder einblenden (aus: false)
+      const { id, aus } = await body(req);
+      if (!calendars().some((k) => k.id === id)) return json(res, 404, { error: 'Unbekannter Kalender' });
+      const s = readState();
+      if (aus) s.ausgeschlossen[id] = new Date().toISOString(); else delete s.ausgeschlossen[id];
+      writeState(s);
       return json(res, 200, { ok: true });
     }
     if (req.method === 'POST' && u.pathname === '/api/refill') return json(res, 200, { frames: await browser.refill() });

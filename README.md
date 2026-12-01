@@ -42,6 +42,9 @@ Die Browser-Logins bleiben in `data/browser-profil` gespeichert. Wo ein Konto n�
 
 ## Kalender bearbeiten
 
+Im Panel blendest du einen Kalender mit **✕** dauerhaft aus, er taucht dann an keinem Tag mehr auf. Unter **„Ausgeblendete anzeigen“** am Ende der Liste holst du ihn wieder zurück. Gespeichert wird das in `data/status.json`.
+
+
 `data/kalender.yaml` enthält 70 Kalender, aktiv sind 68. Die Liste stammt von adventskalender-gewinnspiele.de und einfach-sparsam.de, Duplikate sind schon entfernt.
 
 - Einen Kalender schaltest du mit `aktiv: false` ab.
